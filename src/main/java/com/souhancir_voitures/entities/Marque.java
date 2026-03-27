@@ -2,6 +2,8 @@ package com.souhancir_voitures.entities;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -13,8 +15,8 @@ import lombok.NoArgsConstructor;
 
 @Data
 @NoArgsConstructor
-@AllArgsConstructor@Entity
-
+@AllArgsConstructor
+@Entity
 public class Marque {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -22,6 +24,7 @@ public class Marque {
 	private String nomMar;
 	private String paysOrigine;
 	
+	@JsonIgnore
 	@OneToMany(mappedBy = "marque")
 	private List<Voiture> voitures; 
 	

@@ -4,16 +4,21 @@ import java.util.List;
 
 import org.springframework.data.domain.Page;
 
+import com.souhancir_voitures.dto.VoitureDTO;
 import com.souhancir_voitures.entities.Marque;
 import com.souhancir_voitures.entities.Voiture;
 
 public interface VoitureService {
-	Voiture saveProduit(Voiture v);
-	Voiture updateVoiture(Voiture v);
+	
+	VoitureDTO saveVoiture(VoitureDTO v);
+	VoitureDTO updateVoiture(VoitureDTO v);
+	
+	VoitureDTO getVoiture(Long id);
+	List<VoitureDTO> getAllVoitures();
+	
 	void deleteVoiture(Voiture v);
-	void deleteProduitById(Long id);
-	Voiture getVoiture(Long id);
-	List<Voiture> getAllVoitures();
+	void deleteVoitureById(Long id);
+	
 	Page<Voiture> getAllVoituresParPage(int page,int size);
 	List<Voiture> findByModele(String model);
 	List<Voiture> findByModeleContains(String model);
@@ -22,6 +27,11 @@ public interface VoitureService {
 	List<Voiture> findByMarqueIdMar(Long id);
 	List<Voiture> findByOrderByModeleAsc();
 	List<Voiture> trierVoitureModelePrix();
-	
+	List<Marque> getAllMarques();
+
+    VoitureDTO convertEntityToDto(Voiture v);
+    Voiture convertDtoToEntity(VoitureDTO voitureDTO);
+    
+
 
 }

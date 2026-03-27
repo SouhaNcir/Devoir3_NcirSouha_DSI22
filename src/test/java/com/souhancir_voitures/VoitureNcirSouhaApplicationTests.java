@@ -28,7 +28,7 @@ class VoitureNcirSouhaApplicationTests {
 	}
 	@Test
 	public void testFindAllVoiture(){
-		Voiture v = VoitureRepository.findById(3L).get();
+		Voiture v = VoitureRepository.findById(4L).get();
 		System.out.println(v);
 	}
 	
@@ -73,7 +73,7 @@ class VoitureNcirSouhaApplicationTests {
 	@Test
 	public void findByMarqueIdMar()
 	{
-		List<Voiture> voits= VoitureRepository.findByMarqueIdMar(1L);
+		List<Voiture> voits= VoitureRepository.findByMarqueIdMar(2L);
 		for (Voiture v : voits)
 	    {
 		  System.out.println(v);

@@ -5,10 +5,13 @@ import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import org.springframework.data.rest.core.annotation.RepositoryRestResource;
 
 import com.souhancir_voitures.entities.Marque;
 import com.souhancir_voitures.entities.Voiture;
 
+
+@RepositoryRestResource(path = "rest")
 public interface VoitureRepository extends JpaRepository<Voiture, Long> {
 	
 	List<Voiture> findByModele(String model);
